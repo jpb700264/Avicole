@@ -1,0 +1,18 @@
+MON ÉLEVAGE AVICOLE — mode d'emploi
+
+1) Sur GitHub, créez un dépôt (New repository), par exemple : mon-elevage-avicole (public).
+2) Décompressez ce zip, puis dans le dépôt : Add file > Upload files.
+   Envoyez TOUS les fichiers (index.html, app.js, parser.js, style.css, sw.js,
+   manifest.webmanifest, icon-192.png, icon-512.png). Ils doivent être à la racine du dépôt.
+   Cliquez sur « Commit changes ».
+3) Settings > Pages > Source : « Deploy from a branch », branche main, dossier / (root) > Save.
+   Après 1 à 2 minutes, GitHub affiche l'adresse de l'application.
+4) Ouvrez cette adresse dans Chrome sur le téléphone > menu ⋮ > « Installer l'application »
+   (ou « Ajouter à l'écran d'accueil »).
+5) Au premier appui sur le micro, autorisez le micro.
+
+Remarques
+- La voix a besoin d'internet (Chrome la transcrit). Le reste fonctionne hors ligne.
+- Les données restent dans le téléphone : faites une sauvegarde (onglet Rapport > Sauvegarder).
+- Si vous modifiez les fichiers plus tard, changez « avicole-v1 » en « avicole-v2 » dans sw.js
+  pour que les téléphones prennent la nouvelle version.

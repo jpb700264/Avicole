@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon Élevage Avicole</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d4f3a">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Mon Élevage Avicole</h1>
+  <label class="voice-toggle"><input type="checkbox" id="voiceOut" checked><span>Réponse vocale</span></label>
+</header>
+
+<main>
+  <!-- ACCUEIL -->
+  <section id="tab-home" class="tab active">
+    <div class="mic-zone">
+      <button id="mic" class="mic" type="button" aria-label="Parler à l'application">
+        <svg viewBox="0 0 24 24" width="54" height="54" aria-hidden="true"><path fill="currentColor" d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4Zm6-4a1 1 0 1 1 2 0 8 8 0 0 1-7 7.93V21h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-2.07A8 8 0 0 1 4 11a1 1 0 1 1 2 0 6 6 0 0 0 12 0Z"/></svg>
+      </button>
+      <p id="micHint" class="mic-hint">Touchez le micro et parlez</p>
+      <p id="heard" class="heard"></p>
+    </div>
+
+    <div id="reply" class="reply" hidden></div>
+
+    <div id="confirm" class="confirm" hidden>
+      <p id="confirmText"></p>
+      <div class="row">
+        <button id="yes" class="btn ok" type="button">Oui</button>
+        <button id="no" class="btn ko" type="button">Non</button>
+      </div>
+    </div>
+
+    <form id="typed" class="typed" autocomplete="off">
+      <input id="typedInput" type="text" placeholder="Ou écrivez : ajoute 5 poules" enterkeyhint="send">
+      <button class="btn" type="submit">Envoyer</button>
+    </form>
+
+    <h2>Mon cheptel <span id="totalBirds" class="total"></span></h2>
+    <div id="herd" class="herd"></div>
+
+    <button id="undo" class="btn ghost wide" type="button">Annuler la dernière action</button>
+
+    <details class="help">
+      <summary>Que puis-je dire ?</summary>
+      <ul>
+        <li>« Ajoute 5 poules » · « Ajoute 2 poussins »</li>
+        <li>« Retire 3 coqs » <small>(l'application demande confirmation)</small></li>
+        <li>« 2 poules mortes » · « J'ai perdu un poussin »</li>
+        <li>« Vends 10 poulets à 3000 francs » <small>(prix par pièce)</small></li>
+        <li>« Vends 10 poulets pour 30000 francs » <small>(prix total)</small></li>
+        <li>« J'ai acheté 50 poussins à 600 francs »</li>
+        <li>« J'ai dépensé 5000 francs pour des vaccins »</li>
+        <li>« Ajoute 25 kilos d'aliment démarrage »</li>
+        <li>« J'ai donné 5 kilos d'aliment croissance »</li>
+        <li>« Combien de poules ? » · « Bilan » · « Rapport »</li>
+        <li>« Annule » pour revenir en arrière</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- ALIMENT -->
+  <section id="tab-feed" class="tab">
+    <h2>Stock d'aliment</h2>
+    <div id="feedList" class="stack"></div>
+  </section>
+
+  <!-- SANTÉ -->
+  <section id="tab-health" class="tab">
+    <h2>Santé du cheptel</h2>
+    <div id="healthList" class="stack"></div>
+    <p class="note">Ces compteurs sont à renseigner à la main avec + et −.</p>
+  </section>
+
+  <!-- FINANCE -->
+  <section id="tab-money" class="tab">
+    <h2>Finance</h2>
+    <div id="moneyTotals" class="totals"></div>
+    <form id="txForm" class="txform" autocomplete="off">
+      <select id="txType"><option value="depense">Dépense</option><option value="vente">Vente</option></select>
+      <input id="txLabel" type="text" placeholder="Libellé (ex. vaccins)" required>
+      <input id="txAmount" type="number" inputmode="numeric" min="1" placeholder="Montant en F CFA" required>
+      <button class="btn" type="submit">Enregistrer</button>
+    </form>
+    <h3>Dernières opérations</h3>
+    <div id="txList" class="txlist"></div>
+  </section>
+
+  <!-- RAPPORT -->
+  <section id="tab-report" class="tab">
+    <h2>Rapport général</h2>
+    <pre id="reportText" class="report"></pre>
+    <div class="row">
+      <button id="shareReport" class="btn" type="button">Partager</button>
+      <button id="copyReport" class="btn ghost" type="button">Copier</button>
+    </div>
+    <h3>Sauvegarde</h3>
+    <p class="note">Vos données sont gardées dans ce téléphone. Faites une sauvegarde de temps en temps.</p>
+    <div class="row">
+      <button id="exportData" class="btn" type="button">Sauvegarder</button>
+      <label class="btn ghost filebtn">Restaurer<input id="importData" type="file" accept="application/json,.json" hidden></label>
+    </div>
+  </section>
+</main>
+
+<nav class="nav" aria-label="Navigation">
+  <button data-tab="home" class="active"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-8.5Z"/></svg><span>Accueil</span></button>
+  <button data-tab="feed"><svg viewBox="0 0 24 24"><path d="M5 9h14l-1.2 10.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 9Zm2-4h10l2 3H5l2-3Z"/></svg><span>Aliment</span></button>
+  <button data-tab="health"><svg viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7V3Z"/></svg><span>Santé</span></button>
+  <button data-tab="money"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm1 4v1.1c1.4.3 2.5 1.2 2.5 2.7h-2c0-.5-.6-.9-1.5-.9s-1.5.4-1.5.9c0 .6.5.8 1.9 1.1 1.8.4 3.1 1.1 3.1 2.9 0 1.4-1.1 2.3-2.5 2.6V18h-2v-1.1c-1.5-.3-2.6-1.3-2.6-2.9h2c0 .7.7 1.1 1.6 1.1s1.5-.3 1.5-.9c0-.6-.4-.8-1.9-1.1-1.8-.4-3.1-1-3.1-2.9 0-1.3 1-2.2 2.5-2.6V7h2Z"/></svg><span>Finance</span></button>
+  <button data-tab="report"><svg viewBox="0 0 24 24"><path d="M6 3h9l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm2 9v2h8v-2H8Zm0 4v2h8v-2H8Z"/></svg><span>Rapport</span></button>
+</nav>
+
+<script src="parser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
